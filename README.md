@@ -17,7 +17,7 @@ helm install my-release agones/agones \
 --set "agones.crds.cleanupOnDelete=false" \
 --namespace agones-system
 ```
-3) install open-match from this command:
+### 3) install open-match from this command:
 ```bash
 #!/bin/bash
 helm install open-match --create-namespace --namespace open-match open-match/open-match --version=1.8.1 \
@@ -35,10 +35,13 @@ helm install open-match --create-namespace --namespace open-match open-match/ope
 **note:** make sure to use tls and proper registry for redis instead of bitnamilegacy.
 the reson for installing redis from separate registry is the problem issued [here](https://github.com/googleforgames/open-match/issues/1790).
 
-4) you need a fleet or game servers like `gameserver` directory.
+### 4) Run Game Server
+you need a fleet or game servers like `gameserver` directory.
 it can be any executables as game server like unity mirror ds or golang etc..
 
-5) for open-match, like directory `frontend` you need a `frontend` and `director` service
+### 5) Run open match services
+for open-match, like directory `frontend` you need a `frontend` and `director` service
 that can be one server like i did. and a separate `matchfunction` service.
 
-6) if there is a need for custom evaluator [here](https://open-match.dev/site/docs/tutorials/customevaluator/) you can do one
+### 6) (Optionaly) Custom evaluator
+if there is a need for custom evaluator [here](https://open-match.dev/site/docs/tutorials/customevaluator/) you can do one
