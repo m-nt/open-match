@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: allocator-debug
+  namespace: open-match
+spec:
+  serviceAccountName: open-match-backend
+  restartPolicy: Never
+  containers:
+  - name: curl
+    image: curlimages/curl:8.5.0
+    command: ["sh"]

@@ -1,0 +1,12 @@
+#!/bin/bash
+helm install open-match --create-namespace --namespace open-match open-match/open-match --version=1.8.1 \
+  --set open-match-customize.enabled=true \
+  --set open-match-customize.evaluator.enabled=true \
+  --set open-match-override.enabled=true \
+  --set open-match-telemetry.enabled=false \
+  --set redis.image.registry=docker.io \
+  --set redis.image.repository=bitnamilegacy/redis \
+  --set redis.image.tag=7.2.0-debian-11-r0 \
+  --set redis.metrics.image.registry=docker.io \
+  --set redis.metrics.image.repository=bitnamilegacy/redis-exporter \
+  --set redis.metrics.image.tag=1.52.0-debian-11-r17

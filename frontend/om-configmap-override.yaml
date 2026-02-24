@@ -1,0 +1,93 @@
+apiVersion: v1
+data:
+  matchmaker_config_default.yaml: |-
+    logging:
+      level: debug
+      format: text
+      rpc: false
+    # Open Match applies the exponential backoff strategy for its retryable gRPC calls.
+    # The settings below are the default backoff configuration used in Open Match.
+    # See https://github.com/cenkalti/backoff/blob/v3/exponential.go for detailed explanations
+    backoff:
+      # The initial retry interval (in milliseconds)
+      initialInterval: 100ms
+      # maxInterval caps the maximum time elapsed for a retry interval
+      maxInterval: 500ms
+      # The next retry interval is multiplied by this multiplier
+      multiplier: 1.5
+      # Randomize the retry interval
+      randFactor: 0.5
+      # maxElapsedTime caps the retry time (in milliseconds)
+      maxElapsedTime: 3000ms
+
+    api:
+      backend:
+        hostname: "open-match-backend"
+        grpcport: "50505"
+        httpport: "51505"
+      frontend:
+        hostname: "open-match-frontend"
+        grpcport: "50504"
+        httpport: "51504"
+      query:
+        hostname: "open-match-query"
+        grpcport: "50503"
+        httpport: "51503"
+      synchronizer:
+        hostname: "open-match-synchronizer"
+        grpcport: "50506"
+        httpport: "51506"
+      swaggerui:
+        hostname: "open-match-swaggerui"
+        httpport: "51500"
+
+      # Configurations for api.test and api.scale are used for testing.
+      test:
+        hostname: "open-match-test"
+        grpcport: "50509"
+        httpport: "51509"
+      scale:
+        httpport: "51509"
+
+    redis:
+      # Open Match's default Redis setups
+      hostname: open-match-redis-master.open-match.svc.cluster.local
+      # source value: open-match-core.redis.port = 6379
+      port: 6379
+      usePassword: false
+      passwordPath: /redis-password
+      pool:
+        maxIdle: 200
+        maxActive: 0
+        idleTimeout: 0
+        healthCheckTimeout: 300ms
+
+    telemetry:
+      reportingPeriod: "1m"
+      traceSamplingFraction: "0.01"
+      zpages:
+        enable: "true"
+      prometheus:
+        enable: "false"
+        endpoint: "/metrics"
+        serviceDiscovery: "true"
+      stackdriverMetrics:
+        enable: "false"
+        gcpProjectId: "replace_with_your_project_id"
+        prefix: "open_match"
+kind: ConfigMap
+metadata:
+  annotations:
+    chart: open-match-1.8.0
+    heritage: Helm
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"matchmaker_config_default.yaml":"logging:\n  level: debug\n  format: text\n  rpc: false\n# Open Match applies the exponential backoff strategy for its retryable gRPC calls.\n# The settings below are the default backoff configuration used in Open Match.\n# See https://github.com/cenkalti/backoff/blob/v3/exponential.go for detailed explanations\nbackoff:\n  # The initial retry interval (in milliseconds)\n  initialInterval: 100ms\n  # maxInterval caps the maximum time elapsed for a retry interval\n  maxInterval: 500ms\n  # The next retry interval is multiplied by this multiplier\n  multiplier: 1.5\n  # Randomize the retry interval\n  randFactor: 0.5\n  # maxElapsedTime caps the retry time (in milliseconds)\n  maxElapsedTime: 3000ms\n\napi:\n  backend:\n    hostname: \"open-match-backend\"\n    grpcport: \"50505\"\n    httpport: \"51505\"\n  frontend:\n    hostname: \"open-match-frontend\"\n    grpcport: \"50504\"\n    httpport: \"51504\"\n  query:\n    hostname: \"open-match-query\"\n    grpcport: \"50503\"\n    httpport: \"51503\"\n  synchronizer:\n    hostname: \"open-match-synchronizer\"\n    grpcport: \"50506\"\n    httpport: \"51506\"\n  swaggerui:\n    hostname: \"open-match-swaggerui\"\n    httpport: \"51500\"\n\n  # Configurations for api.test and api.scale are used for testing.\n  test:\n    hostname: \"open-match-test\"\n    grpcport: \"50509\"\n    httpport: \"51509\"\n  scale:\n    httpport: \"51509\"\n\nredis:\n  # Open Match's default Redis setups\n  hostname: open-match-redis-master.open-match.svc.cluster.local\n  # source value: open-match-core.redis.port = 6379\n  port: 6379\n  usePassword: false\n  passwordPath: /redis-password\n  pool:\n    maxIdle: 200\n    maxActive: 0\n    idleTimeout: 0\n    healthCheckTimeout: 300ms\n\ntelemetry:\n  reportingPeriod: \"1m\"\n  traceSamplingFraction: \"0.01\"\n  zpages:\n    enable: \"true\"\n  prometheus:\n    enable: \"false\"\n    endpoint: \"/metrics\"\n    serviceDiscovery: \"true\"\n  stackdriverMetrics:\n    enable: \"false\"\n    gcpProjectId: \"replace_with_your_project_id\"\n    prefix: \"open_match\""},"kind":"ConfigMap","metadata":{"annotations":{"chart":"open-match-1.8.0","heritage":"Helm"},"labels":{"app":"open-match","component":"config","release":"open-match"},"name":"open-match-configmap-default","namespace":"open-match"}}
+  creationTimestamp: "2026-02-10T20:36:19Z"
+  labels:
+    app: open-match
+    component: config
+    release: open-match
+  name: open-match-configmap-default
+  namespace: open-match
+  resourceVersion: "37861"
+  uid: 28ab7eca-96d7-40df-a6d9-e7cc26c93907

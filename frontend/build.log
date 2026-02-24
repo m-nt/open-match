@@ -1,0 +1,105 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 872B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:alpine
+#2 DONE 2.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/golang:alpine@sha256:d4c4845f5d60c6a974c6000ce58ae079328d03ab7f721a0734277e69905473e5
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.12kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY . .
+#7 DONE 0.1s
+
+#8 [4/8] RUN ls -l /app/
+#8 0.181 total 80
+#8 0.181 -rw-rw-r--    1 root     root           833 Feb 24 10:51 Dockerfile
+#8 0.181 -rw-rw-r--    1 root     root           928 Feb 10 22:16 README.md
+#8 0.181 -rw-rw-r--    1 root     root           243 Feb 24 12:38 app-env.yaml
+#8 0.181 -rw-rw-r--    1 root     root           238 Feb 24 13:14 build.log
+#8 0.181 -rw-rw-r--    1 root     root          1078 Feb 20 15:46 ca.crt
+#8 0.181 -rw-rw-r--    1 root     root          1029 Feb 20 15:46 client.crt
+#8 0.181 -rw-rw-r--    1 root     root          1679 Feb 20 15:46 client.key
+#8 0.181 -rw-rw-r--    1 root     root           851 Feb 10 22:16 frontend.yaml
+#8 0.181 -rw-rw-r--    1 root     root           665 Feb 20 16:52 go.mod
+#8 0.181 -rw-rw-r--    1 root     root          4308 Feb 20 16:42 go.sum
+#8 0.181 -rw-rw-r--    1 root     root         11602 Feb 24 13:08 main.go
+#8 0.181 drwxrwxr-x    3 root     root          4096 Feb 12 12:25 matchFunction
+#8 0.181 -rw-rw-r--    1 root     root          2303 Feb 24 12:36 matchmaker.yaml
+#8 0.181 -rw-rw-r--    1 root     root          5040 Feb 10 23:46 om-configmap-override.yaml
+#8 0.181 -rw-rw-r--    1 root     root          1365 Feb 24 12:31 settings.go
+#8 0.181 -rw-rw-r--    1 root     root          1886 Feb 14 11:51 ws.go
+#8 DONE 0.2s
+
+#9 [5/8] RUN ls -l .
+#9 0.190 total 80
+#9 0.190 -rw-rw-r--    1 root     root           833 Feb 24 10:51 Dockerfile
+#9 0.190 -rw-rw-r--    1 root     root           928 Feb 10 22:16 README.md
+#9 0.190 -rw-rw-r--    1 root     root           243 Feb 24 12:38 app-env.yaml
+#9 0.190 -rw-rw-r--    1 root     root           238 Feb 24 13:14 build.log
+#9 0.190 -rw-rw-r--    1 root     root          1078 Feb 20 15:46 ca.crt
+#9 0.190 -rw-rw-r--    1 root     root          1029 Feb 20 15:46 client.crt
+#9 0.190 -rw-rw-r--    1 root     root          1679 Feb 20 15:46 client.key
+#9 0.190 -rw-rw-r--    1 root     root           851 Feb 10 22:16 frontend.yaml
+#9 0.190 -rw-rw-r--    1 root     root           665 Feb 20 16:52 go.mod
+#9 0.190 -rw-rw-r--    1 root     root          4308 Feb 20 16:42 go.sum
+#9 0.190 -rw-rw-r--    1 root     root         11602 Feb 24 13:08 main.go
+#9 0.190 drwxrwxr-x    3 root     root          4096 Feb 12 12:25 matchFunction
+#9 0.190 -rw-rw-r--    1 root     root          2303 Feb 24 12:36 matchmaker.yaml
+#9 0.190 -rw-rw-r--    1 root     root          5040 Feb 10 23:46 om-configmap-override.yaml
+#9 0.190 -rw-rw-r--    1 root     root          1365 Feb 24 12:31 settings.go
+#9 0.190 -rw-rw-r--    1 root     root          1886 Feb 14 11:51 ws.go
+#9 DONE 0.2s
+
+#10 [6/8] RUN go mod edit -replace open-match.dev/open-match@v0.0.0-dev=open-match.dev/open-match@v1.8.1
+#10 DONE 0.2s
+
+#11 [7/8] RUN go mod tidy
+#11 0.218 go: downloading google.golang.org/grpc v1.77.0
+#11 0.218 go: downloading agones.dev/agones v1.55.0
+#11 0.219 go: downloading github.com/joho/godotenv v1.5.1
+#11 0.219 go: downloading github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+#11 0.228 go: downloading open-match.dev/open-match v1.8.1
+#11 10.41 go: downloading golang.org/x/net v0.48.0
+#11 22.34 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20251202230838-ff82c1b0f217
+#11 22.34 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.3
+#11 22.34 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217
+#11 23.83 go: downloading google.golang.org/protobuf v1.36.10
+#11 25.60 go: downloading golang.org/x/sys v0.39.0
+#11 25.79 go: downloading github.com/google/go-cmp v0.7.0
+#11 25.79 go: downloading github.com/golang/protobuf v1.5.4
+#11 25.79 go: downloading go.opentelemetry.io/otel v1.38.0
+#11 25.79 go: downloading go.opentelemetry.io/otel/sdk/metric v1.38.0
+#11 25.79 go: downloading go.opentelemetry.io/otel/metric v1.38.0
+#11 37.74 go: downloading go.opentelemetry.io/otel/sdk v1.38.0
+#11 40.42 go: downloading go.opentelemetry.io/otel/trace v1.38.0
+#11 40.91 go: downloading golang.org/x/text v0.32.0
+#11 41.43 go: downloading gonum.org/v1/gonum v0.16.0
+#11 41.51 go: downloading github.com/go-logr/logr v1.4.3
+#11 41.51 go: downloading github.com/go-logr/stdr v1.2.2
+#11 41.51 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#11 48.33 go: downloading github.com/google/uuid v1.6.0
+#11 DONE 65.4s
+
+#12 [8/8] RUN go build -o frontend .
+#12 DONE 15.8s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 1.4s done
+#13 writing image sha256:a9c6d6885f1dedc1ac47333e9963119fe582339ce33a60a3e2b9938757cd4359 0.0s done
+#13 naming to docker.io/library/mm101-tutorial-frontend 0.0s done
+#13 DONE 1.5s

@@ -1,0 +1,2 @@
+#!/usr/bin/bash
+helm install my-release agones/agones --set "agones.controller.generateTLS=true" --set "agones.allocator.generateTLS=true" --set "agones.allocator.generateClientTLS=true" --set "agones.crds.cleanupOnDelete=false" --namespace agones-system

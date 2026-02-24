@@ -1,0 +1,27 @@
+apiVersion: agones.dev/v1
+kind: Fleet
+metadata:
+  name: mirror-server
+spec:
+  replicas: 2
+  template:
+    spec:
+      ports:
+        - name: default
+          portPolicy: Dynamic     # 👈 Agones picks host port
+          containerPort: 7777     # 👈 Unity listens here
+          protocol: UDP
+      template:
+        spec:
+          containers:
+            - name: server
+              image: unity-mirror-server
+              imagePullPolicy: IfNotPresent
+              resources:
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+                requests:
+                  cpu: 250m
+                  memory: 256Mi
+

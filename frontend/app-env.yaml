@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  AGONES_ALLOCATOR_URL: https://agones-allocator.agones-system.svc.cluster.local
+  MULTICLUSTER: "false"
+  NAMESPACE: default
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: app-env
+  namespace: mm101-tutorial

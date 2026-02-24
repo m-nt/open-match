@@ -1,0 +1,14 @@
+#!/bin/bash
+NAMESPACE=default # replace with any namespace
+EXTERNAL_IP=$(kubectl get services agones-allocator -n agones-system -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+KEY_FILE=client.key
+CERT_FILE=client.crt
+TLS_CA_FILE=ca.crt
+
+curl --key ${KEY_FILE} \
+     --cert ${CERT_FILE} \
+     --cacert ${TLS_CA_FILE} \
+     -H "Content-Type: application/json" \
+     --data '{"namespace":"'${NAMESPACE}'"}' \
+     https://${EXTERNAL_IP}/gameserverallocation \
+     -X POST

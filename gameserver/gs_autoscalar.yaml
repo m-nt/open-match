@@ -1,0 +1,13 @@
+apiVersion: autoscaling.agones.dev/v1
+kind: FleetAutoscaler
+metadata:
+  name: mirror-server-autoscaler
+spec:
+  fleetName: mirror-server
+  policy:
+    type: Buffer
+    buffer:
+      bufferSize: 1
+      maxReplicas: 50
+      minReplicas: 1
+
